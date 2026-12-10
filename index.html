@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="fr">
 <head>
@@ -185,12 +184,12 @@ footer{text-align:center;color:#92869f;padding:28px 12px;border-top:1px solid #2
  </section>
 
  <section id="confessions">
-  <div class="section-title"><h2>🤫 Confessions anonymes</h2><span class="pill">Modération</span></div>
+  <div class="section-title"><h2>🤫 Confessions anonymes</h2><span class="pill">Publication directe</span></div>
   <div class="panel">
-   <p class="mini">Écris une confession sans ajouter d'informations qui pourraient t'identifier. Elle sera envoyée pour modération avant publication.</p>
+   <p class="mini">Ta confession sera publiée automatiquement. N'ajoute aucune information qui pourrait t'identifier. Les messages publiés seront visibles par tous.</p>
    <form class="confession-form" id="confessionForm">
     <textarea class="field" id="confessionText" rows="3" maxlength="280" placeholder="Écris ta confession (280 caractères maximum)…" required></textarea>
-    <button class="btn" type="submit">Envoyer anonymement</button>
+    <button class="btn" type="submit">Publier anonymement</button>
    </form>
    <p class="mini" id="confessionNote" aria-live="polite"></p>
    <div id="confessionsList"></div>
@@ -449,24 +448,26 @@ $('confessionForm').addEventListener('submit', async event => {
 
   const button = $('confessionForm').querySelector('button');
   button.disabled = true;
-  button.textContent = 'Envoi en cours...';
+  button.textContent = 'Publication en cours...';
   $('confessionNote').textContent = '';
 
   const { error } = await db
     .from('confessions')
-    .insert([{ message: message, status: 'pending' }]);
+    .insert([{ message: message, status: 'approved' }]);
 
   button.disabled = false;
-  button.textContent = 'Envoyer anonymement';
+  button.textContent = 'Publier anonymement';
 
   if (error) {
-    console.error('Erreur envoi confession:', error);
-    $('confessionNote').textContent = 'Impossible d’envoyer ta confession. Réessaie plus tard.';
+    console.error('Erreur publication confession:', error);
+    $('confessionNote').textContent = 'Impossible de publier ta confession. Vérifie les autorisations Supabase ou réessaie plus tard.';
     return;
   }
 
   $('confessionText').value = '';
-  $('confessionNote').textContent = 'Merci ! Ta confession a été envoyée et attend une validation avant publication.';
+  $('confessionNote').textContent = '✓ Ta confession est publiée automatiquement !';
+
+  await loadConfessions();
 });
 
 async function startSite() {
@@ -479,6 +480,7 @@ async function startSite() {
     showVoteMessage('Une erreur est survenue. Recharge la page.');
   }
 }
+
 async function loadGlobalResults() {
   if (!poll) return;
 
@@ -492,7 +494,8 @@ async function loadGlobalResults() {
   }
 
   displayResults(data);
- }
+}
+
 startSite();
 </script>
 </body>
