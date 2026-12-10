@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -6,71 +7,479 @@
 <meta name="theme-color" content="#080610">
 <title>DZ MYSTERY by KAKI — L'Algérie répond. Et toi ?</title>
 <style>
-:root{--bg:#080610;--panel:#100c1d;--panel2:#171027;--purple:#a855f7;--green:#18e66b;--muted:#aaa2b9;--white:#f8f5ff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#24103b 0,transparent 34%),radial-gradient(ellipse at 90% 30%,#062817 0,transparent 28%),var(--bg);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#090611eF;backdrop-filter:blur(16px);border-bottom:1px solid #38234d}
-.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:20px;justify-content:space-between}.brand{font-weight:950;letter-spacing:.5px;font-size:20px}.brand span{color:var(--green)}.brand small{display:block;font-size:10px;color:#c4b6d7;letter-spacing:2px;font-weight:700}
-nav{display:flex;gap:7px;flex-wrap:wrap}nav a{color:#ddd4e9;text-decoration:none;padding:9px 12px;border-radius:22px;font-size:13px}nav a:hover,nav a.active{background:#29143e;color:white}
-.kaki-tag{border:1px solid var(--purple);border-radius:30px;padding:8px 13px;font-weight:800;white-space:nowrap}.crown{color:#ffd45b}
-main{max-width:1180px;margin:0 auto;padding:28px 22px 70px}.hero{text-align:center;padding:34px 12px 25px}.eyebrow{color:var(--green);font-weight:800;letter-spacing:3px;font-size:12px}.hero h1{font-size:clamp(38px,7vw,76px);line-height:.98;margin:15px 0 12px;font-weight:1000;letter-spacing:-3px}.hero h1 span{color:var(--green);text-shadow:0 0 28px #18e66b55}.hero p{font-size:clamp(16px,2vw,20px);color:#c8bfd3;margin:0}.signature{display:inline-block;margin-top:18px;padding:8px 16px;border-radius:30px;background:linear-gradient(90deg,#3b145c,#171027);border:1px solid #8242c0;color:#fff;font-weight:800}.layout{display:grid;grid-template-columns:250px minmax(0,1fr) 230px;gap:18px;align-items:start}.panel{background:linear-gradient(145deg,#151022ee,#0d0a16ee);border:1px solid #39254e;border-radius:20px;padding:20px;box-shadow:0 12px 35px #0005}.panel h2,.panel h3{margin:0 0 13px}.side-stack{display:grid;gap:15px}.feature{color:#c9bfd7;font-size:14px;line-height:1.7}.feature b{color:var(--green)}.mini{font-size:12px;color:var(--muted)}.daily{border:1px solid #8b37d4;box-shadow:0 0 28px #8b37d422}.pill{display:inline-block;background:#32124b;border:1px solid #9147ce;color:#e8d4ff;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:800}.question{font-size:clamp(24px,3vw,36px);line-height:1.2;margin:18px 0 22px;text-align:center}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{min-height:145px;border:1px solid #18e66b;border-radius:16px;background:linear-gradient(145deg,#092b1b,#101b19);color:white;cursor:pointer;padding:18px 12px;font-size:18px;font-weight:850;transition:.2s}.answer:nth-child(2){border-color:#a855f7;background:linear-gradient(145deg,#25103c,#171022)}.answer:hover{transform:translateY(-3px);box-shadow:0 0 22px #a855f755}.answer .emoji{display:block;font-size:32px;margin-bottom:10px}.answer:disabled{opacity:.7;cursor:default;transform:none}.vote-note{text-align:center;color:var(--muted);font-size:13px;margin:16px 0 0}.result{display:none;margin-top:20px}.barline{margin:13px 0}.barhead{display:flex;justify-content:space-between;font-weight:700;font-size:14px}.track{height:12px;background:#292235;border-radius:20px;overflow:hidden;margin-top:7px}.fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--green));border-radius:20px;transition:width .5s}.share{margin-top:18px;width:100%}.btn{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(90deg,#8b35d2,#5d22a1);color:white;font-weight:850;cursor:pointer}.btn.green{background:linear-gradient(90deg,#0c9c4c,#16d766);color:#04140a}.btn.ghost{background:#21172e;border:1px solid #563b70}.btn:hover{filter:brightness(1.15)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{text-align:center;padding:14px 8px;background:#110d1b;border:1px solid #322342;border-radius:14px}.stat strong{display:block;color:var(--green);font-size:23px}.stat span{font-size:11px;color:var(--muted)}.right-card{text-align:center}.mascot{font-size:70px;filter:drop-shadow(0 0 20px #a855f7)}.kaki-name{font-size:29px;font-weight:1000;letter-spacing:2px}.kaki-name span{color:var(--green)}section{scroll-margin-top:90px;margin-top:28px}.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}.section-title h2{margin:0;font-size:25px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{background:#120e1c;border:1px solid #342442;border-radius:16px;padding:17px}.tile p{color:#c3b9ce;line-height:1.5;font-size:14px}.confession-form{display:grid;gap:10px}.field{width:100%;background:#090711;border:1px solid #49335e;border-radius:12px;padding:12px;color:white;font:inherit}.confession{border-left:3px solid var(--purple);padding:12px 14px;background:#171021;border-radius:0 12px 12px 0;margin-top:10px;color:#e8e1ef}.confession small{display:block;color:var(--muted);margin-top:7px}.hidden{display:none!important}footer{text-align:center;color:#92869f;padding:28px 12px;border-top:1px solid #2a1d38;margin-top:45px;font-size:13px}
+:root{--bg:#080610;--panel:#100c1d;--purple:#a855f7;--green:#18e66b;--muted:#aaa2b9;--white:#f8f5ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 10% 0%,#24103b 0,transparent 34%),radial-gradient(ellipse at 90% 30%,#062817 0,transparent 28%),var(--bg);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090611ef;backdrop-filter:blur(16px);border-bottom:1px solid #38234d}
+.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:20px;justify-content:space-between}
+.brand{font-weight:950;letter-spacing:.5px;font-size:20px}
+.brand span{color:var(--green)}
+.brand small{display:block;font-size:10px;color:#c4b6d7;letter-spacing:2px;font-weight:700}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav a{color:#ddd4e9;text-decoration:none;padding:9px 12px;border-radius:22px;font-size:13px}
+nav a:hover,nav a.active{background:#29143e;color:white}
+.kaki-tag{border:1px solid var(--purple);border-radius:30px;padding:8px 13px;font-weight:800;white-space:nowrap}
+.crown{color:#ffd45b}
+main{max-width:1180px;margin:0 auto;padding:28px 22px 70px}
+.hero{text-align:center;padding:34px 12px 25px}
+.eyebrow{color:var(--green);font-weight:800;letter-spacing:3px;font-size:12px}
+.hero h1{font-size:clamp(38px,7vw,76px);line-height:.98;margin:15px 0 12px;font-weight:1000;letter-spacing:-3px}
+.hero h1 span{color:var(--green);text-shadow:0 0 28px #18e66b55}
+.hero p{font-size:clamp(16px,2vw,20px);color:#c8bfd3;margin:0}
+.signature{display:inline-block;margin-top:18px;padding:8px 16px;border-radius:30px;background:linear-gradient(90deg,#3b145c,#171027);border:1px solid #8242c0;color:#fff;font-weight:800}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr) 230px;gap:18px;align-items:start}
+.panel{background:linear-gradient(145deg,#151022ee,#0d0a16ee);border:1px solid #39254e;border-radius:20px;padding:20px;box-shadow:0 12px 35px #0005}
+.panel h2,.panel h3{margin:0 0 13px}
+.side-stack{display:grid;gap:15px}
+.feature{color:#c9bfd7;font-size:14px;line-height:1.7}
+.feature b{color:var(--green)}
+.mini{font-size:12px;color:var(--muted);line-height:1.6}
+.daily{border:1px solid #8b37d4;box-shadow:0 0 28px #8b37d422}
+.pill{display:inline-block;background:#32124b;border:1px solid #9147ce;color:#e8d4ff;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:800}
+.question{font-size:clamp(24px,3vw,36px);line-height:1.2;margin:18px 0 22px;text-align:center}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{min-height:145px;border:1px solid var(--green);border-radius:16px;background:linear-gradient(145deg,#092b1b,#101b19);color:white;cursor:pointer;padding:18px 12px;font-size:18px;font-weight:850;transition:.2s}
+.answer:nth-child(2){border-color:var(--purple);background:linear-gradient(145deg,#25103c,#171022)}
+.answer:hover{transform:translateY(-3px);box-shadow:0 0 22px #a855f755}
+.answer .emoji{display:block;font-size:32px;margin-bottom:10px}
+.answer:disabled{opacity:.7;cursor:default;transform:none}
+.vote-note{text-align:center;color:var(--muted);font-size:13px;margin:16px 0 0}
+.result{display:none;margin-top:20px}
+.barline{margin:13px 0}
+.barhead{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.track{height:12px;background:#292235;border-radius:20px;overflow:hidden;margin-top:7px}
+.fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--green));border-radius:20px;transition:width .5s}
+.share{margin-top:18px;width:100%}
+.btn{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(90deg,#8b35d2,#5d22a1);color:white;font-weight:850;cursor:pointer}
+.btn.green{background:linear-gradient(90deg,#0c9c4c,#16d766);color:#04140a}
+.btn.ghost{background:#21172e;border:1px solid #563b70}
+.btn:hover{filter:brightness(1.15)}
+.btn:disabled{opacity:.6;cursor:wait}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{text-align:center;padding:14px 8px;background:#110d1b;border:1px solid #322342;border-radius:14px}
+.stat strong{display:block;color:var(--green);font-size:23px}
+.stat span{font-size:11px;color:var(--muted)}
+.right-card{text-align:center}
+.mascot{font-size:70px;filter:drop-shadow(0 0 20px #a855f7)}
+.kaki-name{font-size:29px;font-weight:1000;letter-spacing:2px}
+.kaki-name span{color:var(--green)}
+section{scroll-margin-top:90px;margin-top:28px}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.section-title h2{margin:0;font-size:25px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{background:#120e1c;border:1px solid #342442;border-radius:16px;padding:17px}
+.tile p{color:#c3b9ce;line-height:1.5;font-size:14px}
+.confession-form{display:grid;gap:10px}
+.field{width:100%;background:#090711;border:1px solid #49335e;border-radius:12px;padding:12px;color:white;font:inherit}
+.confession{border-left:3px solid var(--purple);padding:12px 14px;background:#171021;border-radius:0 12px 12px 0;margin-top:10px;color:#e8e1ef;overflow-wrap:anywhere}
+.confession small{display:block;color:var(--muted);margin-top:7px}
+.hidden{display:none!important}
+footer{text-align:center;color:#92869f;padding:28px 12px;border-top:1px solid #2a1d38;margin-top:45px;font-size:13px}
 @media(max-width:900px){.layout{grid-template-columns:1fr 1.8fr}.right{grid-column:1/-1}.right-card{display:flex;align-items:center;justify-content:center;gap:20px}.cards{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.nav{padding:12px 14px;flex-wrap:wrap}.nav nav{order:3;width:100%;overflow:auto;flex-wrap:nowrap}.nav nav a{white-space:nowrap}.layout{grid-template-columns:1fr}.left{order:2}.center{order:1}.right{order:3}.hero{padding-top:24px}.hero h1{letter-spacing:-1.5px}.answers{grid-template-columns:1fr 1fr}.answer{min-height:125px;font-size:16px}.stats{gap:6px}.stat{padding:11px 4px}.stat strong{font-size:19px}.cards{grid-template-columns:1fr}.right-card{display:block}}
 </style>
 </head>
 <body>
-<header><div class="nav">
- <div class="brand">DZ <span>MYSTERY</span><small>L'ALGÉRIE RÉPOND</small></div>
- <nav><a class="active" href="#accueil">⌂ Accueil</a><a href="#resultats">▥ Résultats</a><a href="#classement">🏆 Classement</a><a href="#confessions">☏ Confessions</a><a href="#defis">⚡ Défis</a></nav>
- <div class="kaki-tag"><span class="crown">♛</span> KAKI</div>
-</div></header>
+<header>
+ <div class="nav">
+  <div class="brand">DZ <span>MYSTERY</span><small>L'ALGÉRIE RÉPOND</small></div>
+  <nav>
+   <a class="active" href="#accueil">⌂ Accueil</a>
+   <a href="#resultats">▥ Résultats</a>
+   <a href="#classement">🏆 Classement</a>
+   <a href="#confessions">☏ Confessions</a>
+   <a href="#defis">⚡ Défis</a>
+  </nav>
+  <div class="kaki-tag"><span class="crown">♛</span> KAKI</div>
+ </div>
+</header>
+
 <main id="accueil">
- <div class="hero"><div class="eyebrow">SONDAGES • SECRETS • DÉFIS</div><h1>DZ <span>MYSTERY</span></h1><p>L'Algérie répond. Et toi ?</p><div class="signature">♛ by KAKI — le créateur du site</div></div>
+ <div class="hero">
+  <div class="eyebrow">SONDAGES • SECRETS • DÉFIS</div>
+  <h1>DZ <span>MYSTERY</span></h1>
+  <p>L'Algérie répond. Et toi ?</p>
+  <div class="signature">♛ by KAKI — le créateur du site</div>
+ </div>
+
  <div class="layout">
   <aside class="left side-stack">
-   <div class="panel"><h3>🔥 Pourquoi DZ Mystery ?</h3><div class="feature"><b>✓</b> Des questions surprenantes<br><b>✓</b> Vote rapide et anonyme<br><b>✓</b> Résultats après ton vote<br><b>✓</b> À partager avec tes amis</div></div>
-   <div class="panel daily"><h3>⏱ Question du jour</h3><p class="feature">Une nouvelle question à découvrir chaque jour. Donne ton avis et compare-le à celui des autres.</p></div>
-   <div class="panel"><h3>📲 Fais tourner</h3><p class="mini">Invite tes amis à voter et comparez vos réponses !</p><button class="btn ghost" id="shareSide">Partager DZ Mystery</button></div>
+   <div class="panel">
+    <h3>🔥 Pourquoi DZ Mystery ?</h3>
+    <div class="feature">
+     <b>✓</b> Des questions surprenantes<br>
+     <b>✓</b> Vote rapide et anonyme<br>
+     <b>✓</b> Résultats après ton vote<br>
+     <b>✓</b> À partager avec tes amis
+    </div>
+   </div>
+   <div class="panel daily">
+    <h3>⏱ Question du jour</h3>
+    <p class="feature">Une question à découvrir. Donne ton avis et compare-le à celui des autres.</p>
+   </div>
+   <div class="panel">
+    <h3>📲 Fais tourner</h3>
+    <p class="mini">Invite tes amis à voter et comparez vos réponses !</p>
+    <button class="btn ghost" id="shareSide">Partager DZ Mystery</button>
+   </div>
   </aside>
+
   <section class="center panel daily" style="margin-top:0">
    <div style="text-align:center"><span class="pill">▣ AUJOURD'HUI</span></div>
-   <h2 class="question" id="question">Tu préfères vivre en Algérie ou à l'étranger ? 🇩🇿</h2>
-   <div class="answers" id="answers">
-    <button class="answer" data-choice="Algerie"><span class="emoji">🇩🇿</span>En Algérie</button>
-    <button class="answer" data-choice="Etranger"><span class="emoji">🌍</span>À l'étranger</button>
-   </div>
-   <p class="vote-note" id="voteNote">🔒 Vote pour découvrir les résultats de cette démo.</p>
+   <h2 class="question" id="question">Chargement de la question...</h2>
+   <div class="answers" id="answers"></div>
+   <p class="vote-note" id="voteNote">Connexion au sondage...</p>
    <div class="result" id="result">
-    <h3>📊 Les résultats de tes votes sur cet appareil</h3>
-    <div class="barline"><div class="barhead"><span>🇩🇿 En Algérie</span><span id="pctA">0%</span></div><div class="track"><div class="fill" id="barA"></div></div></div>
-    <div class="barline"><div class="barhead"><span>🌍 À l'étranger</span><span id="pctB">0%</span></div><div class="track"><div class="fill" id="barB"></div></div></div>
-    <p class="mini">Ces chiffres sont calculés localement à partir des votes effectués sur cet appareil. Ils ne représentent pas un sondage national.</p>
+    <h3>📊 Résultats du sondage</h3>
+    <div class="barline">
+     <div class="barhead"><span id="labelA">🇩🇿 En Algérie</span><span id="pctA">0%</span></div>
+     <div class="track"><div class="fill" id="barA"></div></div>
+    </div>
+    <div class="barline">
+     <div class="barhead"><span id="labelB">🌍 À l'étranger</span><span id="pctB">0%</span></div>
+     <div class="track"><div class="fill" id="barB"></div></div>
+    </div>
+    <p class="mini">Résultats communiqués par la base de données du site. Ils dépendent des votes enregistrés.</p>
     <button class="btn share" id="shareResult">Partager ma réponse</button>
    </div>
-   <div class="stats"><div class="stat"><strong id="voteCount">0</strong><span>Votes sur cet appareil</span></div><div class="stat"><strong>01</strong><span>Question du jour</span></div><div class="stat"><strong>♛ KAKI</strong><span>Créateur</span></div></div>
+   <div class="stats">
+    <div class="stat"><strong id="voteCount">0</strong><span>Votes comptabilisés</span></div>
+    <div class="stat"><strong>01</strong><span>Question du jour</span></div>
+    <div class="stat"><strong>♛ KAKI</strong><span>Créateur</span></div>
+   </div>
   </section>
+
   <aside class="right side-stack">
-   <div class="panel right-card"><div class="mascot">👑</div><div><div class="kaki-name">KAKI<span>™</span></div><p class="mini">Le créateur de DZ Mystery</p><div class="signature">DZ MYSTERY by KAKI</div></div></div>
-   <div class="panel"><h3>🚀 Rejoins le mouvement</h3><p class="feature">Réponds, partage et fais entendre ta voix !</p></div>
+   <div class="panel right-card">
+    <div class="mascot">👑</div>
+    <div>
+     <div class="kaki-name">KAKI<span>™</span></div>
+     <p class="mini">Le créateur de DZ Mystery</p>
+     <div class="signature">DZ MYSTERY by KAKI</div>
+    </div>
+   </div>
+   <div class="panel">
+    <h3>🚀 Rejoins le mouvement</h3>
+    <p class="feature">Réponds, partage et fais entendre ta voix !</p>
+   </div>
   </aside>
  </div>
- <section id="resultats"><div class="section-title"><h2>📊 Résultats & tendances</h2><span class="pill">À découvrir</span></div><div class="cards"><div class="tile"><h3>🇩🇿 Le débat du jour</h3><p>Algérie ou étranger ? Vote dans la question du jour pour voir la répartition de tes réponses sur cet appareil.</p></div><div class="tile"><h3>💬 Les avis comptent</h3><p>Les questions sont faites pour lancer des discussions respectueuses entre amis.</p></div><div class="tile"><h3>🔐 Anonymat</h3><p>La démo ne demande ni nom, ni adresse e-mail, ni compte utilisateur.</p></div></div></section>
- <section id="classement"><div class="section-title"><h2>🏆 Classement des villes</h2><span class="pill">Bientôt disponible</span></div><div class="cards"><div class="tile"><h3>1. Alger 🏙️</h3><p>Le classement apparaîtra lorsque les votes seront connectés à une base de données partagée.</p></div><div class="tile"><h3>2. Oran 🌊</h3><p>Chaque ville pourra défendre ses couleurs.</p></div><div class="tile"><h3>3. Constantine 🌉</h3><p>Les positions ne sont pas encore des statistiques réelles.</p></div></div></section>
- <section id="confessions"><div class="section-title"><h2>🤫 Confessions anonymes</h2><span class="pill">Démo locale</span></div><div class="panel"><p class="mini">Écris une confession fictive ou personnelle sans ajouter d'informations qui pourraient t'identifier. Elle restera uniquement dans ce navigateur.</p><form class="confession-form" id="confessionForm"><textarea class="field" id="confessionText" rows="3" maxlength="280" placeholder="Écris ta confession (280 caractères maximum)…" required></textarea><button class="btn" type="submit">Publier anonymement</button></form><div id="confessionsList"></div></div></section>
- <section id="defis"><div class="section-title"><h2>⚡ Défis entre amis</h2><span class="pill">À tester</span></div><div class="cards"><div class="tile"><h3>🎯 Défi vérité</h3><p>Pose une question sincère à tes amis et comparez vos réponses.</p><button class="btn ghost challenge" data-msg="Défi vérité : quelle est la chose que tu n'oses jamais dire ?">Partager le défi</button></div><div class="tile"><h3>💚 Défi amitié</h3><p>Qui de votre groupe connaît le mieux les autres ?</p><button class="btn ghost challenge" data-msg="Défi amitié : qui connaît le mieux votre groupe ?">Partager le défi</button></div><div class="tile"><h3>🇩🇿 Défi DZ</h3><p>Quelle ville algérienne aimerais-tu visiter en premier ?</p><button class="btn ghost challenge" data-msg="Défi DZ : quelle ville algérienne aimerais-tu visiter en premier ?">Partager le défi</button></div></div></section>
+
+ <section id="resultats">
+  <div class="section-title"><h2>📊 Résultats & tendances</h2><span class="pill">À découvrir</span></div>
+  <div class="cards">
+   <div class="tile"><h3>🇩🇿 Le débat du jour</h3><p>Algérie ou étranger ? Vote et découvre les résultats du sondage.</p></div>
+   <div class="tile"><h3>💬 Les avis comptent</h3><p>Les questions sont faites pour lancer des discussions respectueuses entre amis.</p></div>
+   <div class="tile"><h3>🔐 Anonymat</h3><p>Le site ne demande ni nom ni adresse e-mail pour voter.</p></div>
+  </div>
+ </section>
+
+ <section id="classement">
+  <div class="section-title"><h2>🏆 Classement des villes</h2><span class="pill">Bientôt disponible</span></div>
+  <div class="cards">
+   <div class="tile"><h3>1. Alger 🏙️</h3><p>Le classement apparaîtra lorsque les votes par ville seront disponibles.</p></div>
+   <div class="tile"><h3>2. Oran 🌊</h3><p>Chaque ville pourra défendre ses couleurs.</p></div>
+   <div class="tile"><h3>3. Constantine 🌉</h3><p>Les positions ne sont pas encore des statistiques réelles.</p></div>
+  </div>
+ </section>
+
+ <section id="confessions">
+  <div class="section-title"><h2>🤫 Confessions anonymes</h2><span class="pill">Modération</span></div>
+  <div class="panel">
+   <p class="mini">Écris une confession sans ajouter d'informations qui pourraient t'identifier. Elle sera envoyée pour modération avant publication.</p>
+   <form class="confession-form" id="confessionForm">
+    <textarea class="field" id="confessionText" rows="3" maxlength="280" placeholder="Écris ta confession (280 caractères maximum)…" required></textarea>
+    <button class="btn" type="submit">Envoyer anonymement</button>
+   </form>
+   <p class="mini" id="confessionNote" aria-live="polite"></p>
+   <div id="confessionsList"></div>
+  </div>
+ </section>
+
+ <section id="defis">
+  <div class="section-title"><h2>⚡ Défis entre amis</h2><span class="pill">À tester</span></div>
+  <div class="cards">
+   <div class="tile">
+    <h3>🎯 Défi vérité</h3>
+    <p>Pose une question sincère à tes amis et comparez vos réponses.</p>
+    <button class="btn ghost challenge" data-msg="Défi vérité : quelle est la chose que tu n'oses jamais dire ?">Partager le défi</button>
+   </div>
+   <div class="tile">
+    <h3>💚 Défi amitié</h3>
+    <p>Qui de votre groupe connaît le mieux les autres ?</p>
+    <button class="btn ghost challenge" data-msg="Défi amitié : qui connaît le mieux votre groupe ?">Partager le défi</button>
+   </div>
+   <div class="tile">
+    <h3>🇩🇿 Défi DZ</h3>
+    <p>Quelle ville algérienne aimerais-tu visiter en premier ?</p>
+    <button class="btn ghost challenge" data-msg="Défi DZ : quelle ville algérienne aimerais-tu visiter en premier ?">Partager le défi</button>
+   </div>
+  </div>
+ </section>
 </main>
-<footer><strong>DZ MYSTERY <span style="color:var(--green)">by KAKI ♛</span></strong><br>Une démo de départ — construisons la suite ensemble.</footer>
+
+<footer>
+ <strong>DZ MYSTERY <span style="color:var(--green)">by KAKI ♛</span></strong><br>
+ Une aventure algérienne — construisons la suite ensemble.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const KEY='dzm_kaki_votes_v1', CONF='dzm_kaki_confessions_v1';
-let votes=JSON.parse(localStorage.getItem(KEY)||'{"Algerie":0,"Etranger":0,"mine":""}');
-const $=id=>document.getElementById(id);
-function render(){const total=votes.Algerie+votes.Etranger; $('voteCount').textContent=total; if(votes.mine){$('answers').classList.add('hidden');$('result').style.display='block';$('voteNote').textContent='✓ Merci pour ton vote !';let a=total?Math.round(votes.Algerie/total*100):0,b=100-a;$('pctA').textContent=a+'%';$('pctB').textContent=b+'%';$('barA').style.width=a+'%';$('barB').style.width=b+'%';}}
-document.querySelectorAll('.answer').forEach(btn=>btn.addEventListener('click',()=>{if(votes.mine)return;votes[btn.dataset.choice]++;votes.mine=btn.dataset.choice;localStorage.setItem(KEY,JSON.stringify(votes));render();}));
-function share(text){if(navigator.share){navigator.share({title:'DZ MYSTERY by KAKI',text,url:location.href}).catch(()=>{});}else if(navigator.clipboard){navigator.clipboard.writeText(text+' '+location.href).then(()=>alert('Texte et lien copiés !')).catch(()=>alert(text));}else alert(text);}
-$('shareResult').addEventListener('click',()=>share('J’ai voté sur DZ MYSTERY by KAKI ! Et toi, tu choisis quoi ?'));
-$('shareSide').addEventListener('click',()=>share('Découvre DZ MYSTERY by KAKI — L’Algérie répond. Et toi ?'));
-document.querySelectorAll('.challenge').forEach(b=>b.addEventListener('click',()=>share(b.dataset.msg)));
-function loadConf(){let arr=JSON.parse(localStorage.getItem(CONF)||'[]');$('confessionsList').innerHTML='';arr.slice().reverse().forEach(t=>{let d=document.createElement('div');d.className='confession';d.textContent=t;let s=document.createElement('small');s.textContent='Anonyme • enregistré sur cet appareil';d.appendChild(s);$('confessionsList').appendChild(d);});}
-$('confessionForm').addEventListener('submit',e=>{e.preventDefault();let t=$('confessionText').value.trim();if(!t)return;let arr=JSON.parse(localStorage.getItem(CONF)||'[]');arr.push(t);localStorage.setItem(CONF,JSON.stringify(arr.slice(-30)));$('confessionText').value='';loadConf();});
-render();loadConf();
+const SUPABASE_URL = 'https://ncvelzclrvcabzeyuutw.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_JctW9IhYnX8VVRPny-NKBg__PL6MIpQ';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+let poll = null;
+let voterId = localStorage.getItem('dzm_voter_id');
+
+if (!voterId) {
+  voterId = (window.crypto && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : 'voter-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+  localStorage.setItem('dzm_voter_id', voterId);
+}
+
+let optionKeys = [];
+
+function showVoteMessage(message) {
+  $('voteNote').textContent = message;
+}
+
+function share(text) {
+  if (navigator.share) {
+    navigator.share({
+      title: 'DZ MYSTERY by KAKI',
+      text: text,
+      url: location.href
+    }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text + ' ' + location.href)
+      .then(() => alert('Texte et lien copiés !'))
+      .catch(() => alert(text + ' ' + location.href));
+  } else {
+    alert(text + ' ' + location.href);
+  }
+}
+
+$('shareSide').addEventListener('click', () =>
+  share('Découvre DZ MYSTERY by KAKI — L’Algérie répond. Et toi ?')
+);
+
+$('shareResult').addEventListener('click', () =>
+  share('J’ai participé au sondage DZ MYSTERY by KAKI ! Et toi ?')
+);
+
+document.querySelectorAll('.challenge').forEach(button => {
+  button.addEventListener('click', () => share(button.dataset.msg));
+});
+
+function readTotals(data) {
+  let source = data;
+
+  if (Array.isArray(source)) source = source[0] || {};
+  if (source && source.totals) source = source.totals;
+  if (source && source.votes) source = source.votes;
+  if (source && source.results) source = source.results;
+
+  const firstKey = optionKeys[0];
+  const secondKey = optionKeys[1];
+
+  const first = Number(source?.[firstKey] ?? source?.[firstKey.toLowerCase()] ?? 0);
+  const second = Number(source?.[secondKey] ?? source?.[secondKey.toLowerCase()] ?? 0);
+
+  return {
+    first: Number.isFinite(first) ? first : 0,
+    second: Number.isFinite(second) ? second : 0
+  };
+}
+
+function displayResults(data) {
+  const totals = readTotals(data);
+  const total = totals.first + totals.second;
+
+  const pctA = total ? Math.round(totals.first / total * 100) : 0;
+  const pctB = total ? 100 - pctA : 0;
+
+  $('voteCount').textContent = total;
+  $('pctA').textContent = pctA + '%';
+  $('pctB').textContent = pctB + '%';
+  $('barA').style.width = pctA + '%';
+  $('barB').style.width = pctB + '%';
+
+  $('result').style.display = 'block';
+}
+
+async function loadPoll() {
+  showVoteMessage('Chargement de la question...');
+
+  const { data, error } = await db
+    .from('polls')
+    .select('id, question, options')
+    .eq('active', true)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error || !data) {
+    console.error('Erreur chargement sondage:', error);
+    $('question').textContent = 'Le sondage est momentanément indisponible.';
+    showVoteMessage('Impossible de charger la question. Réessaie plus tard.');
+    return;
+  }
+
+  poll = data;
+  $('question').textContent = poll.question;
+
+  const entries = Object.entries(poll.options || {});
+  if (entries.length < 2) {
+    showVoteMessage('La question ne contient pas assez de réponses.');
+    return;
+  }
+
+  optionKeys = entries.map(entry => entry[0]);
+
+  $('labelA').textContent = entries[0][1];
+  $('labelB').textContent = entries[1][1];
+
+  $('answers').innerHTML = '';
+
+  entries.forEach(([key, label], index) => {
+    const button = document.createElement('button');
+    button.className = 'answer';
+    button.dataset.choice = key;
+
+    const emoji = document.createElement('span');
+    emoji.className = 'emoji';
+    emoji.textContent = index === 0 ? '🇩🇿' : '🌍';
+
+    button.appendChild(emoji);
+    button.appendChild(document.createTextNode(label));
+    button.addEventListener('click', () => castVote(key));
+
+    $('answers').appendChild(button);
+  });
+
+  const previousVote = localStorage.getItem('dzm_voted_' + poll.id);
+
+  if (previousVote) {
+    $('answers').classList.add('hidden');
+    showVoteMessage('✓ Ton vote a déjà été enregistré sur cet appareil. Merci !');
+
+    const savedResults = localStorage.getItem('dzm_results_' + poll.id);
+    if (savedResults) {
+      try {
+        displayResults(JSON.parse(savedResults));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  } else {
+    showVoteMessage('🔒 Choisis une réponse pour participer au sondage.');
+  }
+}
+
+async function castVote(optionKey) {
+  if (!poll) return;
+
+  document.querySelectorAll('.answer').forEach(button => {
+    button.disabled = true;
+  });
+
+  showVoteMessage('Enregistrement de ton vote...');
+
+  const { data, error } = await db.rpc('cast_vote', {
+    p_poll_id: poll.id,
+    p_option_key: optionKey,
+    p_voter_id: voterId
+  });
+
+  if (error) {
+    console.error('Erreur vote:', error);
+    document.querySelectorAll('.answer').forEach(button => {
+      button.disabled = false;
+    });
+    showVoteMessage('Le vote n’a pas fonctionné. Réessaie.');
+    return;
+  }
+
+  localStorage.setItem('dzm_voted_' + poll.id, optionKey);
+  localStorage.setItem('dzm_results_' + poll.id, JSON.stringify(data));
+
+  $('answers').classList.add('hidden');
+  showVoteMessage('✓ Merci ! Ton vote a été enregistré.');
+  displayResults(data);
+}
+
+async function loadConfessions() {
+  const { data, error } = await db
+    .from('confessions')
+    .select('message, created_at')
+    .eq('status', 'approved')
+    .order('created_at', { ascending: false })
+    .limit(20);
+
+  if (error) {
+    console.error('Erreur confessions:', error);
+    $('confessionsList').textContent = 'Les confessions ne sont pas disponibles pour le moment.';
+    return;
+  }
+
+  $('confessionsList').innerHTML = '';
+
+  (data || []).forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'confession';
+    div.textContent = item.message;
+
+    const small = document.createElement('small');
+    small.textContent = 'Anonyme';
+    div.appendChild(small);
+
+    $('confessionsList').appendChild(div);
+  });
+}
+
+$('confessionForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  const message = $('confessionText').value.trim();
+  if (!message) return;
+
+  const button = $('confessionForm').querySelector('button');
+  button.disabled = true;
+  button.textContent = 'Envoi en cours...';
+  $('confessionNote').textContent = '';
+
+  const { error } = await db
+    .from('confessions')
+    .insert([{ message: message, status: 'pending' }]);
+
+  button.disabled = false;
+  button.textContent = 'Envoyer anonymement';
+
+  if (error) {
+    console.error('Erreur envoi confession:', error);
+    $('confessionNote').textContent = 'Impossible d’envoyer ta confession. Réessaie plus tard.';
+    return;
+  }
+
+  $('confessionText').value = '';
+  $('confessionNote').textContent = 'Merci ! Ta confession a été envoyée et attend une validation avant publication.';
+});
+
+async function startSite() {
+  try {
+    await loadPoll();
+    await loadConfessions();
+  } catch (error) {
+    console.error(error);
+    showVoteMessage('Une erreur est survenue. Recharge la page.');
+  }
+}
+
+startSite();
 </script>
-</body></html>
+</body>
+</html>
