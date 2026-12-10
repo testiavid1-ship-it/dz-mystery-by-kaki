@@ -472,13 +472,27 @@ $('confessionForm').addEventListener('submit', async event => {
 async function startSite() {
   try {
     await loadPoll();
+    await loadGlobalResults();
     await loadConfessions();
   } catch (error) {
     console.error(error);
     showVoteMessage('Une erreur est survenue. Recharge la page.');
   }
 }
+async function loadGlobalResults() {
+  if (!poll) return;
 
+  const { data, error } = await db.rpc('get_poll_results', {
+    p_poll_id: poll.id
+  });
+
+  if (error) {
+    console.error('Erreur résultats:', error);
+    return;
+  }
+
+  displayResults(data);
+ }
 startSite();
 </script>
 </body>
