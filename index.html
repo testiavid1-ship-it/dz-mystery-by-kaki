@@ -281,7 +281,15 @@ async function sendConfession(){
     $("confession-text").value="";
     say("confession-message","Confession publiée ! Merci pour ton partage. 💜");
   }catch(e){
-    console.error(e);say("confession-message","Envoi impossible. Vérifie les colonnes et les règles RLS de la table confessions.",true);
+    console.error("Erreur détaillée lors de la publication de la confession :", e);
+    const parts = [
+      e?.message,
+      e?.details,
+      e?.hint,
+      e?.code ? "Code : " + e.code : ""
+    ].filter(Boolean);
+    const detail = parts.length ? parts.join(" | ") : String(e || "Erreur inconnue");
+    say("confession-message", "Échec de publication : " + detail, true);
   }finally{$("send-confession").disabled=false;}
 }
 
