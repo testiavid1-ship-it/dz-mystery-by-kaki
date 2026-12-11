@@ -268,7 +268,7 @@ async function voteCity(){
   }finally{$("city-vote").disabled=false;}
 }
 
-// Confessions : insertion en attente de modération, lecture des approuvées.
+// Confessions : publication automatique, lecture des confessions publiées.
 async function sendConfession(){
   const content=$("confession-text").value.trim();
   if(content.length<5){say("confession-message","Écris un message d'au moins 5 caractères.",true);return;}
@@ -276,10 +276,10 @@ async function sendConfession(){
   if(!db){say("confession-message","Connexion indisponible. Réessaie plus tard.",true);return;}
   $("send-confession").disabled=true;say("confession-message","Envoi de ta confession...");
   try{
-    const {error}=await db.from("confessions").insert([{content,status:"pending"}]);
+    const {error}=await db.from("confessions").insert([{content,status:"approved"}]);
     if(error) throw error;
     $("confession-text").value="";
-    say("confession-message","Confession envoyée ! Elle sera visible après validation. 💜");
+    say("confession-message","Confession publiée ! Merci pour ton partage. 💜");
   }catch(e){
     console.error(e);say("confession-message","Envoi impossible. Vérifie les colonnes et les règles RLS de la table confessions.",true);
   }finally{$("send-confession").disabled=false;}
