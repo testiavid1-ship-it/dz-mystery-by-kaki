@@ -13,9 +13,20 @@ body{margin:0;min-height:100vh;color:var(--text);font-family:Arial,sans-serif;ov
 #particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 header,nav,main,footer{position:relative;z-index:1}
 header{text-align:center;padding:42px 15px 25px}
-.logo{font-size:clamp(34px,8vw,55px);font-weight:900;letter-spacing:3px;animation:glow 3s infinite alternate}
-.logo span{color:var(--green)}
-.subtitle{color:var(--muted);font-size:13px;letter-spacing:2px;margin-top:12px}
+.hero{min-height:255px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;isolation:isolate;overflow:hidden;padding:45px 15px 28px}
+.hero:before{content:"";position:absolute;width:390px;height:210px;border-radius:50%;background:radial-gradient(ellipse,#8d45ff55 0%,#43e0a133 42%,transparent 72%);filter:blur(12px);z-index:-1;animation:heroPulse 4s ease-in-out infinite}
+.logo{font-size:clamp(38px,10vw,68px);font-weight:1000;letter-spacing:4px;line-height:1.05;position:relative;animation:logoFloat 4s ease-in-out infinite,logoGlow 2.4s ease-in-out infinite alternate}
+.logo span{color:var(--green);text-shadow:0 0 12px #43e0a1,0 0 32px #43e0a188}
+.byline{margin-top:13px;font-size:clamp(19px,5vw,27px);font-weight:800;letter-spacing:5px;color:#d9caff;text-shadow:0 0 15px #a477ff99}
+.byline strong{color:#fff;letter-spacing:7px;text-shadow:0 0 8px #fff,0 0 20px #a477ff,0 0 34px #43e0a1}
+.crown{font-size:29px;color:#ffe28a;filter:drop-shadow(0 0 9px #ffca45);margin-bottom:5px;animation:crownBob 2.8s ease-in-out infinite}
+.subtitle{color:#c9bedf;font-size:11px;letter-spacing:2.5px;margin-top:13px}
+.hero-line{display:flex;align-items:center;gap:15px;margin-top:17px;color:#fff}
+.hero-line i{display:block;width:55px;height:1px;background:linear-gradient(90deg,transparent,var(--green))}
+.hero-line i:last-child{transform:rotate(180deg)}
+.hero-orbit{position:absolute;border:1px solid #a477ff55;border-radius:50%;pointer-events:none;z-index:-1}
+.orbit-one{width:260px;height:90px;transform:rotate(-18deg);animation:orbitSpin 12s linear infinite}
+.orbit-two{width:320px;height:120px;transform:rotate(22deg);border-color:#43e0a144;animation:orbitSpin 17s linear infinite reverse}
 nav{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:5px 12px 25px}
 nav a{color:white;text-decoration:none;background:#211936;border:1px solid var(--border);border-radius:30px;padding:10px 14px;font-size:13px;transition:.25s}
 nav a:hover{color:var(--green);border-color:var(--green);transform:translateY(-2px);box-shadow:0 0 15px #43e0a150}
@@ -45,7 +56,11 @@ input:focus,textarea:focus,select:focus{outline:1px solid var(--green)}
 .confession{line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
 .empty{color:var(--muted);font-size:14px}hr{border:0;border-top:1px solid var(--border);margin:19px 0}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
-@keyframes glow{from{text-shadow:0 0 8px #a477ff70}to{text-shadow:0 0 22px #43e0a1,0 0 35px #a477ff}}
+@keyframes logoGlow{from{filter:drop-shadow(0 0 3px #a477ff)}to{filter:drop-shadow(0 0 12px #a477ff) drop-shadow(0 0 22px #43e0a1)}}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes heroPulse{0%,100%{transform:scale(.86);opacity:.65}50%{transform:scale(1.18);opacity:1}}
+@keyframes crownBob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg)}}
+@keyframes orbitSpin{from{rotate:0deg}to{rotate:360deg}}
 @keyframes appear{to{opacity:1;transform:translateY(0)}}
 @media(max-width:500px){section{padding:18px}nav a{padding:9px 11px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}section{opacity:1;transform:none}}
@@ -53,7 +68,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 </head>
 <body>
 <canvas id="particles" aria-hidden="true"></canvas>
-<header><div class="logo">DZ <span>MYSTERY</span></div><div class="subtitle">BY KAKI · TON AVIS COMPTE</div><p>🇩🇿</p></header>
+<header class="hero">
+<div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+<div class="crown" aria-hidden="true">♛</div>
+<div class="logo">DZ <span>MYSTERY</span></div>
+<div class="byline">BY <strong>KAKI</strong> 👑</div>
+<div class="subtitle">LE MYSTÈRE EST À TOI · TON AVIS COMPTE</div>
+<div class="hero-line"><i></i><b>🇩🇿</b><i></i></div>
+</header>
 <nav><a href="#sondage">Sondage</a><a href="#villes">Villes</a><a href="#confessions">Confessions</a><a href="#defi">Défi</a></nav>
 <main>
 <section id="sondage">
@@ -287,26 +309,40 @@ $("show-answer").addEventListener("click",()=>{
 });
 loadPoll();loadCityRanking();loadConfessions();
 
-// Fond animé discret : désactivé si l'utilisateur préfère réduire les animations.
+// Réseau de particules lumineuses, reliées par des traits subtils.
 (function particles(){
   const canvas=$("particles"),ctx=canvas.getContext("2d");
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  let w=0,h=0,dots=[];
+  let w=0,h=0,dots=[],raf=0;
   function resize(){
-    w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;
-    dots=Array.from({length:Math.min(65,Math.floor(w/18))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.5,dx:(Math.random()-.5)*.35,dy:(Math.random()-.5)*.35}));
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    w=window.innerWidth;h=window.innerHeight;
+    canvas.width=w*dpr;canvas.height=h*dpr;
+    canvas.style.width=w+"px";canvas.style.height=h+"px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count=Math.min(100,Math.max(42,Math.floor(w/9)));
+    dots=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+0.7,dx:(Math.random()-.5)*.65,dy:(Math.random()-.5)*.65,phase:Math.random()*6.28}));
   }
-  function draw(){
+  function draw(t){
     ctx.clearRect(0,0,w,h);
-    dots.forEach(p=>{
+    const max=Math.min(145,w*.23);
+    dots.forEach((p,i)=>{
       p.x+=p.dx;p.y+=p.dy;
       if(p.x<0||p.x>w)p.dx*=-1;if(p.y<0||p.y>h)p.dy*=-1;
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle="rgba(164,119,255,.55)";ctx.fill();
+      const pulse=.65+.35*Math.sin(t*.0015+p.phase);
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r*(.8+pulse*.35),0,Math.PI*2);
+      ctx.fillStyle=i%3===0?"rgba(67,224,161,.9)":"rgba(174,125,255,.9)";
+      ctx.shadowBlur=14;ctx.shadowColor=i%3===0?"#43e0a1":"#a477ff";ctx.fill();ctx.shadowBlur=0;
+      for(let j=i+1;j<dots.length;j++){
+        const q=dots[j],dist=Math.hypot(p.x-q.x,p.y-q.y);
+        if(dist<max){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle="rgba(164,119,255,"+((1-dist/max)*.25)+")";ctx.lineWidth=.7;ctx.stroke();}
+      }
     });
-    requestAnimationFrame(draw);
+    raf=requestAnimationFrame(draw);
   }
-  window.addEventListener("resize",resize);resize();draw();
+  window.addEventListener("resize",resize);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(raf);else raf=requestAnimationFrame(draw);});
+  resize();raf=requestAnimationFrame(draw);
 })();
 })();
 </script>
