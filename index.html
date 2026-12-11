@@ -78,6 +78,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 </header>
 <nav><a href="#sondage">Sondage</a><a href="#villes">Villes</a><a href="#confessions">Confessions</a><a href="#defi">Défi</a></nav>
 <main>
+<section id="password-recovery" hidden style="opacity:1;transform:none;animation:none">
+<span class="tag">✦ SÉCURITÉ DU COMPTE</span>
+<h2>🔐 Choisir un nouveau mot de passe</h2>
+<p class="description">Saisis ton nouveau mot de passe, puis confirme-le.</p>
+<label for="new-password" class="small">Nouveau mot de passe</label>
+<input id="new-password" type="password" autocomplete="new-password" minlength="8" placeholder="Au moins 8 caractères">
+<label for="confirm-password" class="small">Confirmer le mot de passe</label>
+<input id="confirm-password" type="password" autocomplete="new-password" minlength="8" placeholder="Répète le nouveau mot de passe">
+<button class="primary" id="save-new-password" type="button">Enregistrer le nouveau mot de passe</button>
+<div id="password-recovery-message" class="message" aria-live="polite"></div>
+</section>
 <section id="sondage">
 <span class="tag">✦ QUESTION DU JOUR</span><h2 id="poll-question">Chargement du sondage...</h2>
 <p class="description">Une question, deux choix, ton opinion compte !</p>
@@ -180,7 +191,12 @@ async function vote(optionKey,button){
   try{
     const {error}=await db.rpc("cast_vote",{p_poll_id:currentPoll.id,p_option_key:optionKey,p_voter_id:voterId});if(error)throw error;
     setLocal("dzm_voted_"+currentPoll.id,"1");button.classList.add("selected");say("poll-message","Merci ! Ton vote a bien été envoyé. 💜");await loadPollResults();
-  }catch(e){console.error(e);buttons.forEach(b=>b.disabled=false);say("poll-message","Impossible d'enregistrer le vote. Vérifie la fonction cast_vote et les règles Supabase.",true);}
+  }catch(e){
+    console.error("Erreur vote sondage :",e);
+    buttons.forEach(b=>b.disabled=false);
+    const details=[e?.message,e?.details,e?.hint,e?.code?"Code : "+e.code:""].filter(Boolean).join(" | ");
+    say("poll-message","Erreur du vote : "+(details||"Erreur inconnue"),true);
+  }
 }
 async function loadPollResults(){
   if(!db||!currentPoll||currentPoll.id==="dzm-demo-poll")return;
@@ -257,6 +273,37 @@ async function loadConfessions(){
     data.forEach(item=>{const div=document.createElement("div");div.className="confession";div.textContent=item.message;area.appendChild(div);});
   }catch(e){console.warn("Confessions:",e);$("confession-list").innerHTML='<p class="empty">Les confessions publiées seront affichées ici après configuration de la base.</p>';}
 }
+// Affiche le formulaire uniquement lorsqu'un lien de récupération Supabase est utilisé.
+if(db){
+  db.auth.onAuthStateChange((event, session)=>{
+    if(event === "PASSWORD_RECOVERY" && session){
+      $("password-recovery").hidden=false;
+      setTimeout(()=>$("password-recovery").scrollIntoView({behavior:"smooth",block:"center"}),100);
+      say("password-recovery-message","Lien de récupération reconnu. Choisis ton nouveau mot de passe.");
+    }
+  });
+}
+$("save-new-password").addEventListener("click",async()=>{
+  const password=$("new-password").value;
+  const confirmation=$("confirm-password").value;
+  if(password.length<8){say("password-recovery-message","Le mot de passe doit contenir au moins 8 caractères.",true);return;}
+  if(password!==confirmation){say("password-recovery-message","Les deux mots de passe ne correspondent pas.",true);return;}
+  if(!db){say("password-recovery-message","Connexion Supabase indisponible.",true);return;}
+  $("save-new-password").disabled=true;
+  say("password-recovery-message","Enregistrement du nouveau mot de passe...");
+  try{
+    const {error}=await db.auth.updateUser({password});
+    if(error)throw error;
+    $("new-password").value="";
+    $("confirm-password").value="";
+    say("password-recovery-message","Mot de passe modifié avec succès ! Tu peux maintenant utiliser ce mot de passe pour te connecter. 💜");
+  }catch(e){
+    console.error("Réinitialisation du mot de passe :",e);
+    say("password-recovery-message","Impossible de modifier le mot de passe : "+(e?.message||"Erreur inconnue"),true);
+  }finally{
+    $("save-new-password").disabled=false;
+  }
+});
 $("city-vote").addEventListener("click",voteCity);
 $("send-confession").addEventListener("click",sendConfession);
 $("show-answer").addEventListener("click",()=>{$("challenge-answer").hidden=false;$("show-answer").disabled=true;});
