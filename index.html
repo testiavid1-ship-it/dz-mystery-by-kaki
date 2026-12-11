@@ -216,10 +216,23 @@ async function voteCity(){
   if(!db){say("city-message","Connexion à la base de données indisponible.",true);return;}
   $("city-vote").disabled=true;say("city-message","Enregistrement du vote...");
   try{
-    const {error}=await db.rpc("cast_city_vote",{p_city:city,p_voter_id:voterId});if(error)throw error;
-    setLocal("dzm_city_voted","1");say("city-message","Vote enregistré. Merci de représenter ta ville ! 🇩🇿");await loadCityRanking();
-  }catch(e){console.error(e);say("city-message","Vote impossible. Vérifie la fonction cast_city_vote et les règles Supabase.",true);}
-  finally{$("city-vote").disabled=false;}
+    const {error}=await db.rpc("cast_city_vote",{p_city:city,p_voter_id:voterId});
+    if(error)throw error;
+    setLocal("dzm_city_voted","1");
+    say("city-message","Vote enregistré. Merci de représenter ta ville ! 🇩🇿");
+    await loadCityRanking();
+  }catch(e){
+    console.error("Erreur vote ville :",e);
+    const details=[
+      e?.message,
+      e?.details,
+      e?.hint,
+      e?.code ? "Code : "+e.code : ""
+    ].filter(Boolean).join(" | ");
+    say("city-message","Erreur du vote : "+(details||"Erreur inconnue"),true);
+  }finally{
+    $("city-vote").disabled=false;
+  }
 }
 async function sendConfession(){
   const content=$("confession-text").value.trim();
