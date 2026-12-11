@@ -112,165 +112,115 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <script>
 (() => {
 "use strict";
-
-// Configuration Supabase du projet
 const SUPABASE_URL = "https://ncvelzclrvcabzeyuutw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_JctW9iHYnX8VVRPny-NKBg__PL6MIpQ";
-const db = (window.supabase && typeof window.supabase.createClient === "function")
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-  : null;
-
-// Identifiant anonyme local : utile pour l'expérience utilisateur,
-// mais ne remplace pas une protection anti-fraude côté base de données.
-function getVoterId(){
-  let id = localStorage.getItem("dzm_voter_id");
-  if(!id){
-    id = (crypto.randomUUID ? crypto.randomUUID() : "dzm-"+Date.now()+"-"+Math.random().toString(36).slice(2));
-    localStorage.setItem("dzm_voter_id", id);
-  }
-  return id;
-}
-const voterId = getVoterId();
 const $ = id => document.getElementById(id);
 const say = (id, message, error=false) => {
-  $(id).textContent = message;
-  $(id).classList.toggle("error", error);
+  const el=$(id); if(!el)return;
+  el.textContent=message; el.classList.toggle("error",error);
 };
-
-// Sondage : les questions de secours sont familiales et grand public.
-// Pour afficher un sondage Supabase, la table polls doit contenir
-// id, question, options (JSON) et éventuellement is_active.
-let currentPoll = null;
-const fallbackPoll = {
-  id:"dzm-demo-poll",
-  question:"Si tu pouvais visiter une région d'Algérie ce week-end, laquelle choisirais-tu ?",
-  options:{north:"Le Nord et ses plages",south:"Le Sud et le désert"}
-};
-
-function normalizeOptions(raw){
-  if(Array.isArray(raw)){
-    return raw.map((item,i)=>typeof item==="string"?{key:String(i),label:item}:{key:String(item.key ?? item.value ?? i),label:String(item.label ?? item.text ?? item.key ?? item.value ?? "")}).filter(x=>x.label);
+let db=null;
+try {
+  if(window.supabase && typeof window.supabase.createClient==="function") {
+    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
   }
-  if(raw && typeof raw==="object") return Object.entries(raw).map(([key,label])=>({key,label:String(label)}));
-  return Object.entries(fallbackPoll.options).map(([key,label])=>({key,label}));
+} catch(e) { console.error("Initialisation Supabase:",e); }
+if(!db) {
+  say("poll-message","La connexion Supabase n'a pas pu démarrer. Vérifie ta connexion Internet.");
+  $("city-ranking").innerHTML='<p class="empty">Connexion à la base de données indisponible.</p>';
+  $("confession-list").innerHTML='<p class="empty">Connexion à la base de données indisponible.</p>';
 }
+function getVoterId(){
+  try {
+    let id=localStorage.getItem("dzm_voter_id");
+    if(!id){
+      id=(window.crypto && typeof crypto.randomUUID==="function")?crypto.randomUUID():"dzm-"+Date.now()+"-"+Math.random().toString(36).slice(2);
+      localStorage.setItem("dzm_voter_id",id);
+    }
+    return id;
+  } catch(e) {
+    return "dzm-session-"+Date.now()+"-"+Math.random().toString(36).slice(2);
+  }
+}
+const voterId=getVoterId();
+function getLocal(key){try{return localStorage.getItem(key)}catch(e){return null}}
+function setLocal(key,value){try{localStorage.setItem(key,value)}catch(e){console.warn("Stockage local indisponible",e)}}
 
+const fallbackPoll={id:"dzm-demo-poll",question:"Si tu pouvais visiter une région d'Algérie ce week-end, laquelle choisirais-tu ?",options:{north:"Le Nord et ses plages",south:"Le Sud et le désert"}};
+let currentPoll=null;
+function normalizeOptions(raw){
+  if(Array.isArray(raw))return raw.map((item,i)=>typeof item==="string"?{key:String(i),label:item}:{key:String(item.key??item.value??i),label:String(item.label??item.text??item.key??item.value??"")}).filter(x=>x.label);
+  if(raw&&typeof raw==="object")return Object.entries(raw).map(([key,label])=>({key,label:String(label)}));
+  return Object.entries(fallbackPoll.options).map(([key,label])=>({key,label:String(label)}));
+}
 async function loadPoll(){
-  let poll = null;
+  let poll=null;
   if(db){
     try{
-      const {data,error} = await db.from("polls").select("*").eq("active",true).order("created_at",{ascending:false}).limit(1).maybeSingle();
-      if(!error && data) poll=data;
+      const {data,error}=await db.from("polls").select("*").eq("active",true).order("created_at",{ascending:false}).limit(1).maybeSingle();
+      if(error)console.warn("Lecture sondage:",error); else if(data)poll=data;
     }catch(e){console.warn("Lecture sondage:",e);}
   }
-  currentPoll = poll || fallbackPoll;
-  $("poll-question").textContent = currentPoll.question || fallbackPoll.question;
-  const options = normalizeOptions(currentPoll.options);
-  const area = $("poll-options"); area.innerHTML="";
-  const already = localStorage.getItem("dzm_voted_"+currentPoll.id);
+  currentPoll=poll||fallbackPoll;
+  $("poll-question").textContent=currentPoll.question||fallbackPoll.question;
+  const options=normalizeOptions(currentPoll.options),area=$("poll-options");area.innerHTML="";
+  const already=getLocal("dzm_voted_"+currentPoll.id);
   options.forEach(option=>{
-    const btn=document.createElement("button");
-    btn.className="option";btn.type="button";btn.textContent=option.label;
-    btn.disabled=!!already;
-    btn.addEventListener("click",()=>vote(option.key,btn));
-    area.appendChild(btn);
+    const btn=document.createElement("button");btn.className="option";btn.type="button";btn.textContent=option.label;btn.disabled=!!already;
+    btn.addEventListener("click",()=>vote(option.key,btn));area.appendChild(btn);
   });
-  if(already){
-    say("poll-message","Tu as déjà participé à ce sondage depuis cet appareil.");
-    await loadPollResults();
-  }else if(!poll){
-    say("poll-message","Mode aperçu : ajoute un sondage actif dans Supabase pour activer les votes.");
-  }else{
-    say("poll-message","Choisis ta réponse pour voter.");
-  }
+  if(already){say("poll-message","Tu as déjà participé à ce sondage depuis cet appareil.");await loadPollResults();}
+  else if(!poll)say("poll-message","Mode aperçu : ajoute un sondage actif dans Supabase pour activer les votes.");
+  else say("poll-message","Choisis ta réponse pour voter.");
 }
-
-async function vote(optionKey, button){
-  if(!currentPoll || currentPoll.id==="dzm-demo-poll"){
-    say("poll-message","Le sondage de démonstration n'enregistre pas de votes. Configure un sondage actif dans Supabase.",true);return;
-  }
-  const buttons=[...$("poll-options").querySelectorAll("button")];
-  buttons.forEach(b=>b.disabled=true);
-  say("poll-message","Enregistrement de ton vote...");
+async function vote(optionKey,button){
+  if(!currentPoll||currentPoll.id==="dzm-demo-poll"){say("poll-message","Le sondage de démonstration n'enregistre pas de votes. Configure un sondage actif dans Supabase.",true);return;}
+  if(!db){say("poll-message","Connexion à Supabase indisponible.",true);return;}
+  const buttons=[...$("poll-options").querySelectorAll("button")];buttons.forEach(b=>b.disabled=true);say("poll-message","Enregistrement de ton vote...");
   try{
-    const {data,error}=await db.rpc("cast_vote",{p_poll_id:currentPoll.id,p_option_key:optionKey,p_voter_id:voterId});
-    if(error) throw error;
-    localStorage.setItem("dzm_voted_"+currentPoll.id,"1");
-    button.classList.add("selected");
-    say("poll-message","Merci ! Ton vote a bien été envoyé. 💜");
-    await loadPollResults();
-  }catch(e){
-    console.error(e);buttons.forEach(b=>b.disabled=false);
-    say("poll-message","Impossible d'enregistrer le vote. Vérifie la fonction cast_vote et les règles Supabase.",true);
-  }
+    const {error}=await db.rpc("cast_vote",{p_poll_id:currentPoll.id,p_option_key:optionKey,p_voter_id:voterId});if(error)throw error;
+    setLocal("dzm_voted_"+currentPoll.id,"1");button.classList.add("selected");say("poll-message","Merci ! Ton vote a bien été envoyé. 💜");await loadPollResults();
+  }catch(e){console.error(e);buttons.forEach(b=>b.disabled=false);say("poll-message","Impossible d'enregistrer le vote. Vérifie la fonction cast_vote et les règles Supabase.",true);}
 }
-
 async function loadPollResults(){
-  if(!db || !currentPoll || currentPoll.id==="dzm-demo-poll") return;
+  if(!db||!currentPoll||currentPoll.id==="dzm-demo-poll")return;
   try{
-    const {data,error}=await db.rpc("get_poll_results",{p_poll_id:currentPoll.id});
-    if(error) throw error;
-    const rows=Array.isArray(data)?data:(data?.results || []);
-    const total=rows.reduce((sum,r)=>sum+Number(r.votes ?? r.vote_count ?? r.count ?? 0),0);
+    const {data,error}=await db.rpc("get_poll_results",{p_poll_id:currentPoll.id});if(error)throw error;
+    const rows=Array.isArray(data)?data:(data?.results||[]),total=rows.reduce((sum,r)=>sum+Number(r.votes??r.vote_count??r.count??0),0);
     const area=$("results-content");area.innerHTML="";
-    const options=normalizeOptions(currentPoll.options);
-    options.forEach(opt=>{
-      const row=rows.find(r=>String(r.option_key ?? r.option ?? r.key)===opt.key);
-      const count=Number(row?.votes ?? row?.vote_count ?? row?.count ?? 0);
-      const pct=total?Math.round(count/total*100):0;
-      const wrap=document.createElement("div");
-      wrap.innerHTML='<div class="result-line"></div><div class="progress"><span></span></div>';
-      wrap.querySelector(".result-line").textContent=opt.label+" — "+pct+"% ("+count+")";
-      wrap.querySelector(".progress span").style.width=pct+"%";
-      area.appendChild(wrap);
+    normalizeOptions(currentPoll.options).forEach(opt=>{
+      const row=rows.find(r=>String(r.option_key??r.option??r.key)===opt.key),count=Number(row?.votes??row?.vote_count??row?.count??0),pct=total?Math.round(count/total*100):0;
+      const wrap=document.createElement("div");wrap.innerHTML='<div class="result-line"></div><div class="progress"><span></span></div>';
+      wrap.querySelector(".result-line").textContent=opt.label+" — "+pct+"% ("+count+")";wrap.querySelector(".progress span").style.width=pct+"%";area.appendChild(wrap);
     });
-    $("total-votes").textContent="Total : "+total+" vote(s)";
-    $("poll-results").hidden=false;
+    $("total-votes").textContent="Total : "+total+" vote(s)";$("poll-results").hidden=false;
   }catch(e){console.warn("Résultats:",e);}
 }
-
-// Classement des villes
 async function loadCityRanking(){
   if(!db){$("city-ranking").innerHTML='<p class="empty">Connexion indisponible.</p>';return;}
   try{
-    const {data,error}=await db.rpc("get_city_ranking");
-    if(error) throw error;
+    const {data,error}=await db.rpc("get_city_ranking");if(error)throw error;
     const area=$("city-ranking");area.innerHTML="";
-    if(!data || !data.length){area.innerHTML='<p class="empty">Pas encore de votes. Lance le classement !</p>';return;}
+    if(!data||!data.length){area.innerHTML='<p class="empty">Pas encore de votes. Lance le classement !</p>';return;}
     data.slice(0,10).forEach((item,index)=>{
-      const name=item.city ?? item.name ?? "Ville";
-      const count=Number(item.votes ?? item.vote_count ?? item.count ?? 0);
       const row=document.createElement("div");row.className="city-row";
-      const left=document.createElement("span");left.textContent=(index+1)+". "+name;
-      const right=document.createElement("strong");right.textContent=count+" vote(s)";
+      const left=document.createElement("span");left.textContent=(index+1)+". "+(item.city??item.name??"Ville");
+      const right=document.createElement("strong");right.textContent=Number(item.votes??item.vote_count??item.count??0)+" vote(s)";
       row.append(left,right);area.appendChild(row);
     });
-  }catch(e){
-    console.warn("Classement:",e);
-    $("city-ranking").innerHTML='<p class="empty">Le classement sera disponible lorsque la fonction get_city_ranking sera configurée.</p>';
-  }
+  }catch(e){console.warn("Classement:",e);$("city-ranking").innerHTML='<p class="empty">Le classement sera disponible lorsque la fonction get_city_ranking sera configurée.</p>';}
 }
-
 async function voteCity(){
-  const city=$("city-select").value;
-  if(!city){say("city-message","Choisis d'abord une ville.",true);return;}
-  if(localStorage.getItem("dzm_city_voted")){
-    say("city-message","Tu as déjà voté pour une ville depuis cet appareil.",true);return;
-  }
+  const city=$("city-select").value;if(!city){say("city-message","Choisis d'abord une ville.",true);return;}
+  if(getLocal("dzm_city_voted")){say("city-message","Tu as déjà voté pour une ville depuis cet appareil.",true);return;}
   if(!db){say("city-message","Connexion à la base de données indisponible.",true);return;}
   $("city-vote").disabled=true;say("city-message","Enregistrement du vote...");
   try{
-    const {error}=await db.rpc("cast_city_vote",{p_city:city,p_voter_id:voterId});
-    if(error) throw error;
-    localStorage.setItem("dzm_city_voted","1");
-    say("city-message","Vote enregistré. Merci de représenter ta ville ! 🇩🇿");
-    await loadCityRanking();
-  }catch(e){
-    console.error(e);say("city-message","Vote impossible. Vérifie la fonction cast_city_vote et les règles Supabase.",true);
-  }finally{$("city-vote").disabled=false;}
+    const {error}=await db.rpc("cast_city_vote",{p_city:city,p_voter_id:voterId});if(error)throw error;
+    setLocal("dzm_city_voted","1");say("city-message","Vote enregistré. Merci de représenter ta ville ! 🇩🇿");await loadCityRanking();
+  }catch(e){console.error(e);say("city-message","Vote impossible. Vérifie la fonction cast_city_vote et les règles Supabase.",true);}
+  finally{$("city-vote").disabled=false;}
 }
-
-// Confessions : publication automatique, lecture des confessions publiées.
 async function sendConfession(){
   const content=$("confession-text").value.trim();
   if(content.length<5){say("confession-message","Écris un message d'au moins 5 caractères.",true);return;}
@@ -278,68 +228,45 @@ async function sendConfession(){
   if(!db){say("confession-message","Connexion indisponible. Réessaie plus tard.",true);return;}
   $("send-confession").disabled=true;say("confession-message","Envoi de ta confession...");
   try{
-    const {error}=await db.from("confessions").insert([{message:content,status:"approved"}]);
-    if(error) throw error;
-    $("confession-text").value="";
-    say("confession-message","Confession publiée ! Merci pour ton partage. 💜");
+    const {error}=await db.from("confessions").insert([{message:content,status:"approved"}]);if(error)throw error;
+    $("confession-text").value="";say("confession-message","Confession publiée ! Merci pour ton partage. 💜");await loadConfessions();
   }catch(e){
-    console.error(e);const parts=[e?.message,e?.details,e?.hint,e?.code?"Code : "+e.code:""] .filter(Boolean);
+    console.error(e);const parts=[e?.message,e?.details,e?.hint,e?.code?"Code : "+e.code:""].filter(Boolean);
     say("confession-message","Échec de publication : "+(parts.join(" | ")||String(e||"Erreur inconnue")),true);
   }finally{$("send-confession").disabled=false;}
 }
-
 async function loadConfessions(){
   if(!db){$("confession-list").innerHTML='<p class="empty">Connexion indisponible.</p>';return;}
   try{
-    const {data,error}=await db.from("confessions").select("message,status,created_at").eq("status","approved").order("created_at",{ascending:false}).limit(20);
-    if(error) throw error;
+    const {data,error}=await db.from("confessions").select("message,status,created_at").eq("status","approved").order("created_at",{ascending:false}).limit(20);if(error)throw error;
     const area=$("confession-list");area.innerHTML="";
     if(!data?.length){area.innerHTML='<p class="empty">Aucune confession publiée pour le moment.</p>';return;}
-    data.forEach(item=>{
-      const div=document.createElement("div");div.className="confession";
-      div.textContent=item.message;area.appendChild(div);
-    });
-  }catch(e){
-    console.warn("Confessions:",e);
-    $("confession-list").innerHTML='<p class="empty">Les confessions publiées seront affichées ici après configuration de la base.</p>';
-  }
+    data.forEach(item=>{const div=document.createElement("div");div.className="confession";div.textContent=item.message;area.appendChild(div);});
+  }catch(e){console.warn("Confessions:",e);$("confession-list").innerHTML='<p class="empty">Les confessions publiées seront affichées ici après configuration de la base.</p>';}
 }
-
 $("city-vote").addEventListener("click",voteCity);
 $("send-confession").addEventListener("click",sendConfession);
-$("show-answer").addEventListener("click",()=>{
-  $("challenge-answer").hidden=false;$("show-answer").disabled=true;
-});
-loadPoll();loadCityRanking();loadConfessions();
-
-// Réseau de particules lumineuses, reliées par des traits subtils.
+$("show-answer").addEventListener("click",()=>{$("challenge-answer").hidden=false;$("show-answer").disabled=true;});
+loadPoll().catch(e=>{console.error(e);$("poll-question").textContent="Le sondage n'a pas pu être chargé.";say("poll-message","Une erreur JavaScript est survenue.",true);});
+loadCityRanking();
+loadConfessions();
 (function particles(){
   const canvas=$("particles"),ctx=canvas.getContext("2d");
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(!ctx||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   let w=0,h=0,dots=[],raf=0;
   function resize(){
-    const dpr=Math.min(window.devicePixelRatio||1,2);
-    w=window.innerWidth;h=window.innerHeight;
-    canvas.width=w*dpr;canvas.height=h*dpr;
-    canvas.style.width=w+"px";canvas.style.height=h+"px";
-    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const dpr=Math.min(window.devicePixelRatio||1,2);w=window.innerWidth;h=window.innerHeight;
+    canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
     const count=Math.min(100,Math.max(42,Math.floor(w/9)));
-    dots=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+0.7,dx:(Math.random()-.5)*.65,dy:(Math.random()-.5)*.65,phase:Math.random()*6.28}));
+    dots=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.7,dx:(Math.random()-.5)*.65,dy:(Math.random()-.5)*.65,phase:Math.random()*6.28}));
   }
   function draw(t){
-    ctx.clearRect(0,0,w,h);
-    const max=Math.min(145,w*.23);
+    ctx.clearRect(0,0,w,h);const max=Math.min(145,w*.23);
     dots.forEach((p,i)=>{
-      p.x+=p.dx;p.y+=p.dy;
-      if(p.x<0||p.x>w)p.dx*=-1;if(p.y<0||p.y>h)p.dy*=-1;
-      const pulse=.65+.35*Math.sin(t*.0015+p.phase);
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r*(.8+pulse*.35),0,Math.PI*2);
-      ctx.fillStyle=i%3===0?"rgba(67,224,161,.9)":"rgba(174,125,255,.9)";
-      ctx.shadowBlur=14;ctx.shadowColor=i%3===0?"#43e0a1":"#a477ff";ctx.fill();ctx.shadowBlur=0;
-      for(let j=i+1;j<dots.length;j++){
-        const q=dots[j],dist=Math.hypot(p.x-q.x,p.y-q.y);
-        if(dist<max){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle="rgba(164,119,255,"+((1-dist/max)*.25)+")";ctx.lineWidth=.7;ctx.stroke();}
-      }
+      p.x+=p.dx;p.y+=p.dy;if(p.x<0||p.x>w)p.dx*=-1;if(p.y<0||p.y>h)p.dy*=-1;
+      const pulse=.65+.35*Math.sin(t*.0015+p.phase);ctx.beginPath();ctx.arc(p.x,p.y,p.r*(.8+pulse*.35),0,Math.PI*2);
+      ctx.fillStyle=i%3===0?"rgba(67,224,161,.9)":"rgba(174,125,255,.9)";ctx.shadowBlur=14;ctx.shadowColor=i%3===0?"#43e0a1":"#a477ff";ctx.fill();ctx.shadowBlur=0;
+      for(let j=i+1;j<dots.length;j++){const q=dots[j],dist=Math.hypot(p.x-q.x,p.y-q.y);if(dist<max){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle="rgba(164,119,255,"+((1-dist/max)*.25)+")";ctx.lineWidth=.7;ctx.stroke();}}
     });
     raf=requestAnimationFrame(draw);
   }
