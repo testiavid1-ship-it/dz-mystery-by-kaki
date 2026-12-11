@@ -95,7 +95,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <section id="confessions">
 <span class="tag">✦ ESPACE ANONYME</span><h2>🤫 Confessions</h2>
 <p class="description">Partage une pensée, une histoire ou un secret sans révéler ton identité.</p>
-<div class="small">Ta confession sera publiée après validation. N'ajoute aucune information qui pourrait t'identifier. Les messages publiés seront visibles par tous.</div>
+<div class="small">Ta confession sera publiée automatiquement. N'ajoute aucune information qui pourrait t'identifier. Les messages publiés seront visibles par tous.</div>
 <textarea id="confession-text" maxlength="700" placeholder="Écris ta confession ici..."></textarea>
 <button class="primary" id="send-confession">Envoyer anonymement</button><div id="confession-message" class="message" aria-live="polite"></div>
 <hr><h3>💬 Confessions publiées</h3><div id="confession-list"><p class="empty">Chargement des confessions...</p></div>
@@ -276,7 +276,7 @@ async function sendConfession(){
   if(!db){say("confession-message","Connexion indisponible. Réessaie plus tard.",true);return;}
   $("send-confession").disabled=true;say("confession-message","Envoi de ta confession...");
   try{
-    const {error}=await db.from("confessions").insert([{content,status:"approved"}]);
+    const {error}=await db.from("confessions").insert([{message:content,statut:"approved"}]);
     if(error) throw error;
     $("confession-text").value="";
     say("confession-message","Confession publiée ! Merci pour ton partage. 💜");
@@ -288,13 +288,13 @@ async function sendConfession(){
 async function loadConfessions(){
   if(!db){$("confession-list").innerHTML='<p class="empty">Connexion indisponible.</p>';return;}
   try{
-    const {data,error}=await db.from("confessions").select("content,created_at").eq("status","approved").order("created_at",{ascending:false}).limit(20);
+    const {data,error}=await db.from("confessions").select("message,statut").eq("statut","approved").limit(20);
     if(error) throw error;
     const area=$("confession-list");area.innerHTML="";
     if(!data?.length){area.innerHTML='<p class="empty">Aucune confession publiée pour le moment.</p>';return;}
     data.forEach(item=>{
       const div=document.createElement("div");div.className="confession";
-      div.textContent=item.content;area.appendChild(div);
+      div.textContent=item.message;area.appendChild(div);
     });
   }catch(e){
     console.warn("Confessions:",e);
